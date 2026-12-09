@@ -24,13 +24,13 @@ class DatabaseManager:
 
             # Не знаю, правильное ли добавление базы данных (сам код добавления точно верный, он из SQliteStudio, но вот как оно здесь - я точно не знаю)
             self.cursor.execute('''
-                CREATE TABLE projects (
+                CREATE TABLE IF NOT EXISTS projects (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name VARCHAR (255) NOT NULL UNIQUE,
                 progress REAL DEFAULT 0.0
             );''')
             
-            self.cursor.execute('''CREATE TABLE tasks (
+            self.cursor.execute('''CREATE TABLE IF NOT EXISTS tasks (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 project_id INTEGER,
                 name VARCHAR (255) NOT NULL,
